@@ -1,0 +1,7 @@
+/* Nombres PostScript de la familia web del MIDE, para equipos con Roc instalado. */
+@font-face { font-family: "Roc MIDE"; src: local("RocGrotesk-Regular"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Roc MIDE"; src: local("RocGrotesk-Medium"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Roc MIDE"; src: local("RocGrotesk-Bold"); font-weight: 600 700; font-display: swap; }
+@font-face { font-family: "Roc MIDE"; src: local("RocGrotesk-ExtraBold"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "Roc MIDE"; src: local("RocGrotesk-Black"); font-weight: 900; font-display: swap; }
+:root { --mide-web: "Roc MIDE", "Roc Grotesk Variable", "Roc Grotesk", "Verdana Pro", Verdana, sans-serif; }
