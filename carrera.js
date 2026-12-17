@@ -6,7 +6,7 @@ const tau = 2 * Math.PI
 const names = ['n1-arbol-2','n1-arbol-3','n1-casota-4','n1-casota-2','n1-tienda-1','n1-letrero-2','n1-edificio-3','n1-maceta-2','n1-poste-2','n1-cajas-1']
 const mod = (x,d) => ((x % d) + d) % d
 
-export function makeFilm(canvas, onCoin) {
+export function makeFilm(canvas) {
   canvas.width=W; canvas.height=H
   const c=canvas.getContext('2d',{alpha:false})
   const assets={}
@@ -102,7 +102,7 @@ export function makeFilm(canvas, onCoin) {
     }
     c.fill()
   }
-  let clicked=-10,prev=0,clock=0
+  let clicked=-10,clock=0
   function frame(t,scroll=0){
     clock=t
     const x=351, speed=384, d=t*speed+scroll*1650
@@ -129,8 +129,10 @@ export function makeFilm(canvas, onCoin) {
     })
     drawRunner(c,x,floor-jump*168,214,mod(d/246+.38,1),jump)
     const count=34+Math.floor((d+280)/period)*8+positions.filter(p=>p<shift-22).length
-    if(count!==prev && prev && Math.abs(count-prev)===1)onCoin()
-    prev=count
+    // El marcador se retira antes de que el acercamiento recorte sus extremos.
+    if(scroll>=.92)return
+    c.save()
+    c.globalAlpha=Math.min(1,(.92-scroll)/.10)
     rect(99,32,149,57,'#171526ed',20)
     dollar(130,60.5,20)
     c.fillStyle='#fff';c.font='bold 35px Verdana';c.textAlign='center';c.textBaseline='middle';c.fillText(count,193,62)
@@ -138,6 +140,7 @@ export function makeFilm(canvas, onCoin) {
     rect(326,55,97+mod(d/23,407),12,'#f17c4d',6)
     rect(951,34,173,53,'#171526e6',18)
     c.fillStyle='#fff';c.font='bold 28px Verdana';c.fillText('NIVEL 1',1037,62)
+    c.restore()
   }
   return {frame,loaded,leap(){clicked=clock}}
 }

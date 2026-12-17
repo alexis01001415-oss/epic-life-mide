@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>Epic Life · Corre por tu futuro | MIDE</title>
-  <meta name="description" content="En Epic Life recorres una vida en cuatro niveles. Salta, esquiva tentaciones y guarda monedas para tu yo del futuro. Descarga gratis el juego del MIDE y Profuturo.">
+  <meta name="description" content="En Epic Life recorres una vida en cuatro niveles. Salta, esquiva tentaciones y guarda monedas para TU YO DEL FUTURO. Descarga gratis el juego del MIDE y Profuturo.">
   <meta name="theme-color" content="#0c092b">
   <meta property="og:title" content="Epic Life · Corre por tu futuro">
   <meta property="og:description" content="¿Con cuántas monedas llegarás al nivel final? Un videojuego gratuito del MIDE y Profuturo.">
@@ -12,37 +12,14 @@
   <link rel="preload" href="./cdmx.webp" as="image">
   <link rel="preload" href="./phone.glb" as="fetch" crossorigin>
   <link rel="stylesheet" href="./tipografia.css">
-  <link rel="stylesheet" href="./estilos.css">
-  <script type="module" src="./app.js"></script>
-  <noscript><style>#inicio{height:auto}.stage{position:relative}.explore,#motion,.burger,.sound,#leap,.arrows,#choices,.map-tabs{display:none}.stars *{animation:none}</style></noscript>
+  <link rel="stylesheet" href="./estilos.css?v=1.1">
+  <script type="module" src="./app.js?v=1.1"></script>
+  <noscript><style>#inicio{height:auto}.stage{position:relative}.explore,#leap{display:none}</style></noscript>
 </head>
 <body>
   <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
-    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v13m-6-6 6 6 6-6M4 16v4q0 1 1 1h14q1 0 1-1v-4"/></symbol>
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
-    <symbol id="next" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
-    <symbol id="on" viewBox="0 0 24 24"><path d="M2 9h4l5-5v16l-5-5H2zM15 8q4 4 0 8m3-11q7 7 0 14"/></symbol>
-    <symbol id="off" viewBox="0 0 24 24"><path d="M2 9h4l5-5v16l-5-5H2zM16 9l6 6m0-6-6 6"/></symbol>
-    <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 6v12m8-12v12"/></symbol>
-    <symbol id="play" viewBox="0 0 24 24"><path d="m6 4 13 8-13 8Z" fill="currentColor"/></symbol>
-    <symbol id="menu" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
-    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol>
   </svg>
-  <a href="#como-jugar" class="skip">Saltar la animación</a>
-  <header id="barra">
-    <a class="brand" href="https://www.mide.org.mx/" target="_blank" rel="noopener" aria-label="Ir al sitio del MIDE"><img src="./mide-blanco.svg" width="160" height="50" alt="MIDE"></a>
-    <nav id="nav" aria-label="Secciones">
-      <a href="#inicio" aria-current="location">El juego</a>
-      <a href="#como-jugar">Cómo jugar</a>
-      <a href="#niveles">Niveles</a>
-      <a href="#preguntas">Preguntas frecuentes</a>
-    </nav>
-    <div class="actions">
-      <button class="round sound" aria-label="Activar sonido" title="Activar sonido" aria-pressed="false"><svg><use href="#off"/></svg></button>
-      <a class="button dl" href="#descarga"><svg aria-hidden="true"><use href="#down"/></svg><span>Descargar<span class="long"> gratis</span></span></a>
-      <button class="round burger" aria-controls="nav" aria-expanded="false" aria-label="Abrir menú"><svg><use href="#menu"/></svg></button>
-    </div>
-  </header>
   <main>
     <section id="inicio" aria-label="Epic Life">
       <div class="stage">
@@ -53,7 +30,8 @@
         <canvas id="scene" aria-hidden="true"></canvas>
         <div class="hero-copy">
           <h1><img src="./epic-life.svg" alt="Epic Life" width="1086" height="744"></h1>
-          <p>Corre, salta y ahorra<br>para tu yo del futuro.</p>
+          <p>Corre, salta y ahorra<br>para TU YO DEL FUTURO.</p>
+          <img class="alianza" src="./alianza.svg" width="283" height="44" alt="MIDE y Profuturo">
           <div class="stores">
             <a href="https://play.google.com/store/apps/details?id=com.Macula.Epic_Life" target="_blank" rel="noopener"><img src="./google-play.png" alt="Descargar gratis para Android en Google Play"></a>
             <a href="https://apps.apple.com/mx/app/epiclife/id6749398903" target="_blank" rel="noopener"><img src="./app-store.svg" alt="Descargar gratis para iOS en el App Store"></a>
@@ -67,84 +45,8 @@
           <a class="button" href="https://www.epic-life.com.mx/" target="_blank" rel="noopener">Jugar en línea <svg class="external"><use href="#arrow"/></svg></a>
         </div>
         <a class="explore" href="#intro"><span class="mouse"></span><span>Desliza para explorar</span><svg><use href="#arrow"/></svg></a>
-        <div class="fade"></div>
-      </div>
-    </section>
-    <section id="como-jugar" class="paper">
-      <div class="wrap steps">
-        <div class="explain reveal">
-          <span class="kicker">Cómo jugar</span>
-          <h2>En cada salto<br>tú decides.</h2>
-          <div id="tutorial">
-            <details name="steps" open><summary><b>01</b> Junta monedas</summary><p>Sigue la ruta dorada. Lo que recojas en los primeros tres niveles te dará margen para llegar más lejos en el último.</p></details>
-            <details name="steps"><summary><b>02</b> Esquiva obstáculos</summary><p>Calcula el salto antes de chocar. Cada tropiezo te cuesta monedas. Si te quedas sin ellas, el siguiente golpe te hará empezar de nuevo.</p></details>
-            <details name="steps"><summary><b>03</b> Completa amuletos</summary><p>Busca fragmentos en los primeros niveles. Al reunirlos, podrás activar habilidades especiales para el reto final.</p></details>
-          </div>
-        </div>
-        <figure class="snapshots reveal">
-          <div class="shot"><img loading="lazy" src="./captura-6.webp" width="1360" height="593" alt="Monedas sobre las plataformas de la ciudad"></div>
-          <figcaption><span>Capturas del juego</span><div class="arrows"><button class="round prev" aria-label="Captura anterior"><svg><use href="#next"/></svg></button><button class="round next" aria-label="Siguiente captura"><svg><use href="#next"/></svg></button></div></figcaption>
-        </figure>
-      </div>
-    </section>
-    <section id="niveles">
-      <div class="wrap levels reveal">
-        <span class="kicker">Niveles</span>
-        <h2>Tu aventura a través del tiempo</h2>
-        <div class="map" data-step="1">
-          <div class="map-tabs" role="group" aria-label="Elige una etapa">
-            <button aria-pressed="true">Nivel 1</button><button aria-pressed="false">Nivel 2</button><button aria-pressed="false">Nivel 3</button><button aria-pressed="false">Nivel 4</button>
-          </div>
-          <div class="story" aria-live="polite" aria-atomic="true">
-            <strong>18 a 24 años</strong><h3>¿Lo quieres ya?</h3>
-            <p>Una oferta aparece justo cuando empiezas a ahorrar. ¿Puedes dejarla pasar y seguir tu camino?</p>
-          </div>
-          <div class="town" aria-hidden="true"><i></i><img loading="lazy" class="back" src="./n1-edificio-3.webp" alt=""><img loading="lazy" class="side" src="./n1-arbol-2.webp" alt=""><img loading="lazy" class="boy" src="./mas-1.webp" alt=""><img loading="lazy" class="girl" src="./fem-1.webp" alt=""></div>
-        </div>
-      </div>
-    </section>
-    <section id="reto" class="paper">
-      <div class="wrap challenge reveal">
-        <div id="lottie" aria-hidden="true"><img src="./n1-letrero-2.webp" loading="lazy" alt=""></div>
-        <div class="quiz">
-          <span class="kicker">Fuera del juego</span>
-          <h2>¿Qué harías tú?</h2>
-          <p>Tus amigos compraron boletos para un concierto. Tú ahorras para un viaje y solo te alcanza para una de las dos cosas.</p>
-          <div id="choices"><button data-choice="0">Voy al concierto <svg><use href="#arrow"/></svg></button><button data-choice="1">Sigo ahorrando para el viaje <svg><use href="#arrow"/></svg></button></div>
-          <div id="result" role="status" hidden><p></p><button>Volver a elegir</button></div>
-        </div>
-      </div>
-    </section>
-    <section id="preguntas" class="paper">
-      <div class="wrap faqs reveal">
-        <div><span class="kicker">Sobre Epic Life</span><h2>Preguntas <br>frecuentes</h2></div>
-        <div class="accordion">
-          <details><summary>¿Descargar Epic Life cuesta algo?</summary><p>Es gratis. Elige <a href="#descarga">la tienda de tu celular</a> para empezar. Las monedas que juntas en el recorrido son parte del juego.</p></details>
-          <details><summary>¿Puedo jugar en Android y iPhone?</summary><p>Sí. Lo encuentras en Google Play para Android y en el App Store para iPhone y iPad. En la ficha de cada tienda puedes revisar la compatibilidad con tu dispositivo.</p></details>
-          <details><summary>¿Puedo probarlo sin descargar la app?</summary><p>Sí. Abre <a href="https://www.epic-life.com.mx/" target="_blank" rel="noopener">Epic Life en tu navegador</a>. En una computadora tendrás más espacio para ver el recorrido.</p></details>
-          <details><summary>¿Cuánto dura una partida?</summary><p>Calcula unos diez minutos. El tiempo depende de cuántos intentos necesites para superar los obstáculos.</p></details>
-          <details><summary>¿Qué tiene que ver correr con ahorrar?</summary><p>Una recompensa inmediata, la presión de seguir al grupo o el exceso de confianza pueden desviarte de tu meta. En Epic Life ves el efecto de esas decisiones al llegar al retiro con lo que juntaste.</p></details>
-          <details><summary>¿Quién creó Epic Life?</summary><p>El Museo Interactivo de Economía (MIDE) y Profuturo desarrollaron este videojuego. Conoce más experiencias en <a href="https://www.mide.org.mx/sala-tu-yo-del-futuro/actividades/epic-life" target="_blank" rel="noopener">Tu yo del futuro</a>.</p></details>
-        </div>
-      </div>
-    </section>
-    <section id="descarga">
-      <div class="wrap download reveal">
-        <div>
-          <img src="./epic-life.svg" class="small-logo" width="145" height="100" alt="Epic Life">
-          <h2>Corre por tu futuro.</h2>
-          <p>Descarga gratis Epic Life y descubre con cuántas monedas llegas al final.</p>
-        </div>
-        <div class="codes">
-          <a href="https://play.google.com/store/apps/details?id=com.Macula.Epic_Life" target="_blank" rel="noopener"><img class="qr" src="./android.svg" alt="Código QR para Android" loading="lazy"><img class="badge" src="./google-play.png" alt="Disponible en Google Play"></a>
-          <a href="https://apps.apple.com/mx/app/epiclife/id6749398903" target="_blank" rel="noopener"><img class="qr" src="./ios.svg" alt="Código QR para iOS" loading="lazy"><img class="badge" src="./app-store.svg" alt="Consíguelo en el App Store"></a>
-        </div>
       </div>
     </section>
   </main>
-  <footer>
-    <div class="wrap"><img src="./alianza.svg" alt="MIDE y Profuturo" width="283" height="44" loading="lazy"><a href="https://www.mide.org.mx/" target="_blank" rel="noopener">Museo Interactivo de Economía <svg class="external"><use href="#arrow"/></svg></a><a href="#inicio">Volver al inicio <svg class="up"><use href="#arrow"/></svg></a></div>
-  </footer>
-  <button id="motion" class="round" title="Pausar animaciones" aria-label="Pausar animaciones" aria-pressed="false"><svg><use href="#pause"/></svg></button>
 </body>
 </html>
