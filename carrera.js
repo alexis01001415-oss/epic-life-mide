@@ -6,9 +6,22 @@ const tau = 2 * Math.PI
 const names = ['n1-arbol-2','n1-arbol-3','n1-casota-4','n1-casota-2','n1-tienda-1','n1-letrero-2','n1-edificio-3','n1-maceta-2','n1-poste-2','n1-cajas-1']
 const mod = (x,d) => ((x % d) + d) % d
 
-export function makeFilm(canvas) {
-  canvas.width=W; canvas.height=H
+export function makeFilm(canvas, compact=false) {
+  // La misma escena conserva su sistema de coordenadas a cualquier densidad.
+  let small=compact
+  canvas.width=small?720:W; canvas.height=small?334:H
   const c=canvas.getContext('2d',{alpha:false})
+  c.setTransform(canvas.width/W,0,0,canvas.height/H,0,0)
+  function resolution(zoom){
+    if(!compact)return false
+    // Umbrales distintos para no reasignar la textura si el gesto se invierte.
+    const next=small ? zoom<.1 : zoom<.025
+    if(small===next)return false
+    small=next
+    canvas.width=small?720:W;canvas.height=small?334:H
+    c.setTransform(canvas.width/W,0,0,canvas.height/H,0,0)
+    return true
+  }
   const assets={}
   const loaded=Promise.all(names.map(async n=>{
     const img=new Image()
@@ -39,10 +52,26 @@ export function makeFilm(canvas) {
   function prop(n,x,y,h){
     const img=assets[n]; if(!img)return
     const w=img.width/img.height*h
+    if(x+w/2<0||x-w/2>W)return
     c.drawImage(img,Math.round(x-w/2),Math.round(y-h),Math.round(w),Math.round(h))
   }
   const sky=c.createLinearGradient(0,0,0,420)
   sky.addColorStop(0,'#79bee9');sky.addColorStop(.5,'#ffd6ab');sky.addColorStop(1,'#ffc495')
+  // Los edificios y sus ventanas se desplazan juntos. Se pintan una sola vez.
+  const skyline=document.createElement('canvas')
+  skyline.width=1722;skyline.height=300
+  const layer=skyline.getContext('2d')
+  layer.translate(0,-185)
+  for(let b=0;b<22;b++){
+    const h=118+(b*1351%143),x=b*78
+    layer.fillStyle='#c59d92';layer.strokeStyle='#9c7b80';layer.lineWidth=1.3
+    layer.beginPath();layer.roundRect(x,476-h,80,h,1);layer.fill();layer.stroke()
+    layer.fillRect(x+6,464-h,34,12)
+    for(let j=0;j<3;j++)for(let k=0;k<4;k++){
+      layer.fillStyle=(k+j)%3?'#e3c2aa':'#a6949d'
+      layer.fillRect(x+j*24+6,495-h+k*28,16,17)
+    }
+  }
   function scenery(offset){
     rect(0,0,W,H,sky)
     circle(828,143,83,'#fff8bb')
@@ -52,12 +81,7 @@ export function makeFilm(canvas) {
     }
     for(let i=0;i<2;i++){
       const x=-mod(offset*.12,1680)+i*1680
-      for(let b=0;b<22;b++){
-        const h=118+(b*1351%143)
-        rect(x+78*b,476-h,80,h,'#c59d92',1,'#9c7b80',1.3)
-        rect(x+78*b+6,476-h-12,34,12,'#c59d92')
-        for(let j=0;j<3;j++)for(let k=0;k<4;k++)rect(x+78*b+j*24+6,495-h+k*28,16,17,(k+j)%3?'#e3c2aa':'#a6949d')
-      }
+      if(x<W)c.drawImage(skyline,x,185)
     }
     // Tres planos a velocidades distintas.
     for(let i=0;i<2;i++){
@@ -142,5 +166,5 @@ export function makeFilm(canvas) {
     c.fillStyle='#fff';c.font='bold 28px Verdana';c.fillText('NIVEL 1',1037,62)
     c.restore()
   }
-  return {frame,loaded,leap(){clicked=clock}}
+  return {frame,loaded,resolution,leap(){clicked=clock}}
 }

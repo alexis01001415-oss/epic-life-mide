@@ -34,7 +34,7 @@ h1{width:min(27.4vw,43svh);margin:0 0 3.1svh -.15vw;filter:drop-shadow(0 9px 0 #
 .stores{justify-content:flex-start;gap:clamp(10px,1vw,22px);margin-top:4.2svh;--size:min(3.88vw,6.85svh)}
 .stores img{height:var(--size);width:auto;max-width:none}
 .stores a{border-radius:10px;transition:transform .23s,filter .23s}
-#leap{position:absolute;left:43%;top:29%;width:52%;height:41%;transform:rotate(-8deg);border-radius:12%/22%;cursor:pointer}
+#leap{position:absolute;top:0;left:0;width:100px;height:100px;transform-origin:0 0;border-radius:12%/22%;cursor:pointer;will-change:transform}
 .explore{position:absolute;bottom:4.2svh;left:50%;transform:translateX(-50%);font-size:clamp(15px,1.1vw,21px);font-weight:500;gap:11px;text-shadow:0 2px 11px #0a082f;white-space:nowrap}
 .mouse{width:1.13em;height:1.7em;border:1.8px solid currentColor;border-radius:15px;display:grid;justify-content:center;padding-top:4px}
 .mouse:after{content:"";width:2.7px;height:6px;background:var(--lime);border-radius:3px;animation:wheel 1.5s ease-in-out infinite}
@@ -65,7 +65,7 @@ h2{font-weight:800;letter-spacing:-.029em;line-height:.98;text-wrap:balance}
   .alianza{width:min(54vw,26svh);margin-top:2.2svh}
   .stores{position:absolute;bottom:13.4svh;margin:0;--size:min(11.35vw,5.8svh);gap:3vw;pointer-events:auto}
   #poster{width:min(87vw,53svh);left:50%;top:59.4%;padding:1.4%;border-width:2px}
-  #leap{left:8%;top:46%;height:24%;width:84%}
+
   .sweep{top:31%;font-size:28vw}
   .explore{bottom:max(4.8svh,env(safe-area-inset-bottom));font-size:14px}.mouse{display:none}
   .chapter{top:70%;left:7%;width:86%;text-align:center}.chapter h2{font-size:min(10vw,6svh)}.chapter .kicker{display:none}
@@ -76,7 +76,7 @@ h2{font-weight:800;letter-spacing:-.029em;line-height:.98;text-wrap:balance}
   h1{width:min(26vw,37svh);margin-bottom:3svh}.hero-copy p{font-size:min(2.58vw,4.8svh);line-height:1.1}
   .alianza{width:min(25vw,38svh);margin-top:3svh}
   .stores{--size:min(4.6vw,7.4svh);position:static;margin-top:4svh;gap:1.4vw}.explore{font-size:13px;bottom:3svh}
-  #poster{width:min(54vw,98svh);top:51%;left:69%}#leap{left:46%;top:28%;width:47%;height:46%}
+  #poster{width:min(54vw,98svh);top:51%;left:69%}
   .sweep{top:50%}
   .chapter{top:54%;left:58%;width:38%;text-align:left}.chapter h2{font-size:8.2svh}.chapter .kicker{display:none}.chapter p{font-size:4svh;margin-block:.85em}.chapter a{margin:0;font-size:13px}
 }
@@ -88,3 +88,19 @@ h2{font-weight:800;letter-spacing:-.029em;line-height:.98;text-wrap:balance}
 .static #inicio{height:auto}.static .stage{height:100svh;position:relative}
 .static .chapter{position:relative;left:auto;top:auto;transform:none;padding:76px 6vw;width:100%;visibility:visible;opacity:1;text-align:center;background:#171340}
 .static .chapter .kicker{justify-content:center}.static .chapter h2{font-size:clamp(40px,6vw,90px)}.static .chapter p,.static .chapter a{margin-inline:auto}
+
+/* Evita que las barras de Safari cambien la superficie 3D durante el gesto.
+   Los textos y las tiendas caben en el alto mínimo de la ventana. */
+@media(pointer:coarse) and (orientation:portrait) and (max-width:760px), (pointer:coarse) and (max-aspect-ratio:4/5){
+  #inicio{height:calc(280svh + 100lvh)}
+  .stage{height:100lvh}
+  .hero-copy{height:100svh}
+  .explore{bottom:calc(100lvh - 95.2svh + max(0px, env(safe-area-inset-bottom) - 4.8svh))}
+  .static .explore{bottom:max(4.8svh,env(safe-area-inset-bottom))}
+  .sky,.stars,.sweep{will-change:transform}
+  .stars i:not(.glint){animation:none}
+}
+.immersed #scene{visibility:hidden}
+.immersed #poster{visibility:visible;transform:translate(-50%,-50%);border:0;padding:0;border-radius:0;box-shadow:none}
+.immersed #poster>div{border-radius:0}
+.immersed #poster img,.immersed #poster>div:after{display:none}
